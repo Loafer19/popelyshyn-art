@@ -4,22 +4,245 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ruslan Popelyshyn</title>
+  <meta name="description" content="Візитівка Руслана Попелишина: FundsFlow, Talelog, Vivi, Vibecard, CheckVibe та плагіни Omarchy.">
   <style>
-    :root { color-scheme: dark; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: #0b0b0c; color: #e8e8ea;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b0c;
+      --fg: #ececee;
+      --muted: #a1a1aa;
+      --line: #2a2a2e;
+      --focus: #f4f4f5;
     }
-    main { text-align: center; padding: 2rem; }
-    h1 { font-weight: 500; font-size: 1.75rem; margin: 0 0 .5rem; letter-spacing: -.01em; }
-    p { margin: 0; color: #8a8a90; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 50% -12%, #18181c 0%, transparent 70%),
+        var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(40rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: clamp(2.75rem, 9vw, 6rem) 0 clamp(3rem, 8vw, 5rem);
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 500;
+      font-size: clamp(1.85rem, 5vw, 2.4rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .profiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      margin: 0.85rem 0 0;
+    }
+
+    h2 {
+      margin: 2.75rem 0 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1.25rem;
+      padding: 0.95rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    li:last-child { border-bottom: 1px solid var(--line); }
+
+    h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      overflow-wrap: anywhere;
+    }
+
+    .about {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.9rem;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .links a,
+    .profiles a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: var(--fg);
+    }
+
+    .plugin a {
+      display: inline;
+      min-height: 0;
+      font-size: 1.02rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 36rem) {
+      li { padding: 0.85rem 0 0.7rem; }
+      .links { width: 100%; margin-top: -0.15rem; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Ruslan Popelyshyn</h1>
-    <p>coming soon</p>
+    <header>
+      <h1>Ruslan Popelyshyn</h1>
+      <p class="profiles">
+        <a href="https://github.com/Loafer19">GitHub</a>
+        <a href="https://x.com/popelyshyn">X</a>
+      </p>
+    </header>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Проєкти</h2>
+      <ul>
+        <li>
+          <div>
+            <h3>FundsFlow</h3>
+            <p class="about">Облік особистих фінансів.</p>
+          </div>
+          <p class="links">
+            <a href="https://fundsflow.fun">сайт<span class="sr-only"> FundsFlow</span></a>
+            <a href="https://github.com/Loafer19/FundsFlow">код<span class="sr-only"> FundsFlow</span></a>
+          </p>
+        </li>
+        <li>
+          <div>
+            <h3>Talelog</h3>
+            <p class="about">Щоденник життя.</p>
+          </div>
+          <p class="links">
+            <a href="https://talelog.fun">сайт<span class="sr-only"> Talelog</span></a>
+          </p>
+        </li>
+        <li>
+          <div>
+            <h3>Vivi</h3>
+            <p class="about">Легкий медіаплеєр.</p>
+          </div>
+          <p class="links">
+            <a href="https://viviplayer.app">сайт<span class="sr-only"> Vivi</span></a>
+            <a href="https://github.com/Loafer19/vivi">код<span class="sr-only"> Vivi</span></a>
+          </p>
+        </li>
+        <li>
+          <div>
+            <h3>Vibecard</h3>
+            <p class="about">Гра-анкета.</p>
+          </div>
+          <p class="links">
+            <a href="https://vibecard.fun">сайт<span class="sr-only"> Vibecard</span></a>
+          </p>
+        </li>
+        <li>
+          <div>
+            <h3>CheckVibe</h3>
+          </div>
+          <p class="links">
+            <a href="https://checkvibe.fun">сайт<span class="sr-only"> CheckVibe</span></a>
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="omarchy-heading">
+      <h2 id="omarchy-heading">Плагіни Omarchy</h2>
+      <ul>
+        <li class="plugin">
+          <div>
+            <h3><a href="https://github.com/Loafer19/omarchy-yet-another-notification-center">Yet Another Notification Center</a></h3>
+            <p class="about">Історія сповіщень у панелі.</p>
+          </div>
+        </li>
+        <li class="plugin">
+          <div>
+            <h3><a href="https://github.com/Loafer19/omarchy-system-tidy">System Tidy</a></h3>
+            <p class="about">Прибирання пакунків, кешів і автозапуску.</p>
+          </div>
+        </li>
+        <li class="plugin">
+          <div>
+            <h3><a href="https://github.com/Loafer19/omarchy-radio-atlas">Radio Atlas</a></h3>
+            <p class="about">Живе радіо на глобусі.</p>
+          </div>
+        </li>
+        <li class="plugin">
+          <div>
+            <h3><a href="https://github.com/Loafer19/omarchy-throttle">Throttle</a></h3>
+            <p class="about">Ліміти швидкості завантаження й відвантаження.</p>
+          </div>
+        </li>
+        <li class="plugin">
+          <div>
+            <h3><a href="https://github.com/Loafer19/omarchy-yoyo-ui">Yoyo UI</a></h3>
+            <p class="about">Спільні компоненти інтерфейсу для плагінів.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>
