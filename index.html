@@ -20,6 +20,7 @@
       --plugins: #dcecc8;
       --packages: #e4dff6;
       --contrib: #f6d7e4;
+      --board: 1040px;
     }
 
     * { box-sizing: border-box; }
@@ -33,6 +34,7 @@
       font-size: 1rem;
       line-height: 1.5;
       overflow-wrap: break-word;
+      overflow-x: clip;
     }
 
     main {
@@ -80,52 +82,111 @@
 
     .profiles a:hover { border-color: rgba(44, 42, 38, 0.28); }
 
-    .band {
-      margin-top: 1.15rem;
-      padding: 1.05rem 0.9rem 1.15rem;
-      border-radius: 1.4rem;
+    .board {
+      container-type: inline-size;
+      container-name: board;
+      margin-top: 1.35rem;
     }
 
-    .band-web { background: var(--web); }
-    .band-desktop { background: var(--desktop); }
-    .band-plugins { background: var(--plugins); }
-    .band-packages { background: var(--packages); }
-    .band-contrib { background: var(--contrib); }
-
-    h2 {
-      margin: 0 0 0.85rem;
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
+    .canvas-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      margin-bottom: 0.9rem;
     }
 
-    .grid,
-    .packs {
-      list-style: none;
+    .hint {
       margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.8rem;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
-    .card,
-    .pack {
-      min-width: 0;
+    .canvas-bar button {
+      min-height: 2.75rem;
+      padding: 0 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .canvas-bar button:hover { border-color: rgba(44, 42, 38, 0.28); }
+
+    .canvas {
+      position: relative;
+      min-height: 2140px;
+    }
+
+    .window {
+      position: absolute;
+      width: var(--w);
+      max-width: 100%;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(44, 42, 38, 0.06);
+      transition: none;
+      animation: none;
     }
 
-    .card {
+    .titlebar {
       display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      border-radius: 16px 16px 0 0;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
     }
 
-    .card:hover,
-    .pack:hover { border-color: rgba(44, 42, 38, 0.24); }
+    .tone-web .titlebar { background: var(--web); }
+    .tone-desktop .titlebar { background: var(--desktop); }
+    .tone-plugins .titlebar { background: var(--plugins); }
+    .tone-packages .titlebar { background: var(--packages); }
+    .tone-contrib .titlebar { background: var(--contrib); }
+
+    .window.is-dragging { box-shadow: 0 16px 36px rgba(44, 42, 38, 0.12); }
+    .window.is-dragging .titlebar { cursor: grabbing; }
+
+    .grip {
+      display: grid;
+      gap: 0.16rem;
+      flex: none;
+      margin-top: 0.28rem;
+    }
+
+    .grip i {
+      display: block;
+      width: 0.28rem;
+      height: 0.28rem;
+      border-radius: 50%;
+      background: rgba(44, 42, 38, 0.45);
+    }
+
+    h2 {
+      margin: 0;
+      min-width: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0;
+      min-width: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
 
     .cover {
       display: block;
@@ -170,31 +231,12 @@
       display: flex;
       flex-direction: column;
       gap: 0.3rem;
-      flex: 1;
       min-width: 0;
       padding: 0.95rem 1rem 1rem;
     }
 
-    .slim .body { padding: 0.9rem 0.95rem 0.95rem; }
-
-    .name {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      min-width: 0;
-    }
-
-    h3 {
-      margin: 0;
-      min-width: 0;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-    }
-
-    .slim h3,
-    .pack h3 { font-weight: 600; }
+    .sticker .body,
+    .note .body { padding: 0.85rem 0.9rem 0.9rem; }
 
     .about {
       margin: 0;
@@ -270,9 +312,44 @@
       color: #4a453c;
     }
 
-    .name .icon { margin-top: 0.14rem; }
+    .titlebar .icon { margin-top: 0.12rem; }
 
     .cover-icon { width: 3.25rem; height: 3.25rem; }
+
+    .drawer details:not([open]) > :not(summary) { display: none; }
+
+    .drawer details { border-top: 0; }
+
+    .drawer summary {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-height: 2.75rem;
+      padding: 0.85rem 0.95rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .drawer summary::-webkit-details-marker { display: none; }
+
+    .drawer details:not([open]) .when-open,
+    .drawer details[open] .when-closed { display: none; }
+
+    .knob {
+      width: 2.5rem;
+      height: 0.42rem;
+      border-radius: 999px;
+      background: rgba(44, 42, 38, 0.32);
+      flex: none;
+    }
+
+    .packs {
+      list-style: none;
+      margin: 0;
+      padding: 0 0.75rem 0.9rem;
+      display: grid;
+      gap: 0.55rem;
+    }
 
     .pack {
       display: flex;
@@ -281,6 +358,9 @@
       justify-content: space-between;
       gap: 0.35rem 1rem;
       padding: 0.8rem 0.95rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
     }
 
     .pack .copy { min-width: 0; flex: 1 1 12rem; }
@@ -291,14 +371,16 @@
       flex: 0 1 auto;
     }
 
+    .pack:hover,
+    .window:hover { border-color: rgba(44, 42, 38, 0.24); }
+
+    button:focus-visible,
+    summary:focus-visible,
     a:focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 3px;
       border-radius: 4px;
     }
-
-    .card a:focus-visible,
-    .pack a:focus-visible { outline-offset: 2px; }
 
     .sr-only {
       position: absolute;
@@ -312,12 +394,131 @@
       border: 0;
     }
 
-    @media (min-width: 48rem) {
-      .band { padding: 1.3rem 1.2rem 1.4rem; }
-      .large,
-      .small,
-      .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .braille-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1rem 1.5rem;
+      margin-top: 1.7rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
     }
+
+    .braille-lead {
+      flex: 1 1 14rem;
+      max-width: 22rem;
+      min-width: 0;
+    }
+
+    .braille-month {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .braille-total { margin: 0.2rem 0 0; }
+
+    .braille-note {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .braille-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.38rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1 1 18rem;
+      min-width: 0;
+    }
+
+    .braille-day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.16rem;
+      margin: 0;
+    }
+
+    .dots {
+      display: grid;
+      grid-template-columns: repeat(2, 0.34rem);
+      grid-template-rows: repeat(3, 0.34rem);
+      gap: 0.16rem;
+      padding: 0.18rem;
+      border: 1px solid rgba(44, 42, 38, 0.2);
+      border-radius: 0.28rem;
+      background: var(--card);
+    }
+
+    .dots i {
+      display: block;
+      width: 0.34rem;
+      height: 0.34rem;
+      border-radius: 50%;
+      border: 1px solid rgba(44, 42, 38, 0.38);
+      background: transparent;
+    }
+
+    .dots i:nth-child(1) { grid-area: 1 / 1; }
+    .dots i:nth-child(2) { grid-area: 2 / 1; }
+    .dots i:nth-child(3) { grid-area: 3 / 1; }
+    .dots i:nth-child(4) { grid-area: 1 / 2; }
+    .dots i:nth-child(5) { grid-area: 2 / 2; }
+    .dots i:nth-child(6) { grid-area: 3 / 2; }
+
+    .dots[data-dots="1"] i:nth-child(-n+1),
+    .dots[data-dots="2"] i:nth-child(-n+2),
+    .dots[data-dots="3"] i:nth-child(-n+3),
+    .dots[data-dots="4"] i:nth-child(-n+4),
+    .dots[data-dots="5"] i:nth-child(-n+5),
+    .dots[data-dots="6"] i:nth-child(-n+6) {
+      background: var(--fg);
+      border-color: var(--fg);
+    }
+
+    .braille-day.is-future .dots { opacity: 0.4; }
+
+    .day-num {
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    @container board (max-width: 1039px) {
+      .canvas-bar { display: none; }
+      .canvas {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        height: auto !important;
+        min-height: 0;
+      }
+      .window {
+        position: static;
+        width: auto;
+        max-width: 100%;
+      }
+      .titlebar {
+        cursor: auto;
+        touch-action: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .window,
+      .titlebar,
+      .drawer summary {
+        transition: none;
+        animation: none;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -341,265 +542,606 @@
       </nav>
     </header>
 
-    <section class="band band-web" aria-labelledby="web-heading">
-      <h2 id="web-heading">Веб</h2>
-      <ul class="grid large">
-        <li class="card">
-          <a class="cover" href="https://fundsflow.fun"><span class="sr-only">Сайт FundsFlow</span><img src="images/fundsflow.png" width="1200" height="630" alt=""></a>
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
-              <h3>FundsFlow</h3>
-            </div>
-            <p class="about">Облік особистих фінансів.</p>
-            <div class="foot">
+    <div class="board">
+      <div class="canvas-bar">
+        <p class="hint">Вікна можна пересувати за шапку. До кожного посилання й до шухляди можна дійти з клавіатури.</p>
+        <button type="button" id="reset-windows">Повернути вікна на місця</button>
+      </div>
+      <div class="canvas">
+      <article class="window project tone-web" data-name="FundsFlow" data-x="0" data-y="0" style="--w:320px;left:0px;top:0px" aria-labelledby="fundsflow-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          <h2 id="fundsflow-title">FundsFlow</h2>
+        </div>
+      <a class="cover" href="https://fundsflow.fun"><span class="sr-only">Сайт FundsFlow</span><img src="images/fundsflow.png" width="1200" height="630" alt=""></a>
+        <div class="body">
+          <p class="about">Облік особистих фінансів.</p>
+          <div class="foot">
               <p class="badge">Мій проєкт</p>
               <p class="links"><a href="https://fundsflow.fun">сайт<span class="sr-only"> FundsFlow</span></a><a href="https://github.com/Loafer19/FundsFlow">код<span class="sr-only"> FundsFlow</span></a></p>
             </div>
-          </div>
-        </li>
-        <li class="card">
-          <a class="cover" href="https://talelog.fun"><span class="sr-only">Сайт Talelog</span><img src="images/talelog.png" width="1200" height="630" alt=""></a>
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>
-              <h3>Talelog</h3>
-            </div>
-            <p class="about">Щоденник життя.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window project tone-web" data-name="Talelog" data-x="348" data-y="22" style="--w:320px;left:348px;top:22px" aria-labelledby="talelog-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>
+          <h2 id="talelog-title">Talelog</h2>
+        </div>
+      <a class="cover" href="https://talelog.fun"><span class="sr-only">Сайт Talelog</span><img src="images/talelog.png" width="1200" height="630" alt=""></a>
+        <div class="body">
+          <p class="about">Щоденник життя.</p>
+          <div class="foot">
               <p class="badge">Мій проєкт</p>
               <p class="links"><a href="https://talelog.fun">сайт<span class="sr-only"> Talelog</span></a></p>
             </div>
-          </div>
-        </li>
-        <li class="card">
-          <a class="cover tone tone-vibecard" href="https://vibecard.fun"><span class="sr-only">Сайт Vibecard</span><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 19a4 4 0 0 0-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></a>
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 19a4 4 0 0 0-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
-              <h3>Vibecard</h3>
-            </div>
-            <p class="about">Гра-анкета.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window project tone-web" data-name="Vibecard" data-x="696" data-y="8" style="--w:320px;left:696px;top:8px" aria-labelledby="vibecard-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 19a4 4 0 0 0-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
+          <h2 id="vibecard-title">Vibecard</h2>
+        </div>
+      <a class="cover tone tone-vibecard" href="https://vibecard.fun"><span class="sr-only">Сайт Vibecard</span><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 19a4 4 0 0 0-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></a>
+        <div class="body">
+          <p class="about">Гра-анкета.</p>
+          <div class="foot">
               <p class="badge">Мій проєкт</p>
               <p class="links"><a href="https://vibecard.fun">сайт<span class="sr-only"> Vibecard</span></a></p>
             </div>
-          </div>
-        </li>
-        <li class="card">
-          <a class="cover tone tone-checkvibe" href="https://checkvibe.fun"><span class="sr-only">Сайт CheckVibe</span><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg></a>
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>
-              <h3>CheckVibe</h3>
-            </div>
-            <p class="about">Відгуки на будь-що.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window project tone-web" data-name="CheckVibe" data-x="16" data-y="400" style="--w:320px;left:16px;top:400px" aria-labelledby="checkvibe-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>
+          <h2 id="checkvibe-title">CheckVibe</h2>
+        </div>
+      <a class="cover tone tone-checkvibe" href="https://checkvibe.fun"><span class="sr-only">Сайт CheckVibe</span><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg></a>
+        <div class="body">
+          <p class="about">Відгуки на будь-що.</p>
+          <div class="foot">
               <p class="badge">Мій проєкт</p>
               <p class="links"><a href="https://checkvibe.fun">сайт<span class="sr-only"> CheckVibe</span></a></p>
             </div>
-          </div>
-        </li>
-        <li class="card">
-          <a class="cover" href="https://wordle.fundsflow.fun"><span class="sr-only">Сайт Wordle Lab</span><img src="images/wordle-lab.png" width="1400" height="900" alt=""></a>
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
-              <h3>Wordle Lab</h3>
-            </div>
-            <p class="about">Гра, розв'язувач і лабораторія стратегій.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window project tone-web" data-name="Wordle Lab" data-x="352" data-y="430" style="--w:320px;left:352px;top:430px" aria-labelledby="wordle-lab-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+          <h2 id="wordle-lab-title">Wordle Lab</h2>
+        </div>
+      <a class="cover" href="https://wordle.fundsflow.fun"><span class="sr-only">Сайт Wordle Lab</span><img src="images/wordle-lab.png" width="1400" height="900" alt=""></a>
+        <div class="body">
+          <p class="about">Гра, розв'язувач і лабораторія стратегій.</p>
+          <div class="foot">
               <p class="badge">Мій проєкт</p>
               <p class="links"><a href="https://wordle.fundsflow.fun">сайт<span class="sr-only"> Wordle Lab</span></a><a href="https://github.com/Loafer19/wordle-lab">код<span class="sr-only"> Wordle Lab</span></a></p>
             </div>
-          </div>
-        </li>
-        <li class="card">
-          <a class="cover tone tone-apple" href="https://cursedapple.fun"><span class="sr-only">Сайт Cursed Apple</span><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.528V3a1 1 0 0 1 1-1"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/></svg></a>
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.528V3a1 1 0 0 1 1-1"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/></svg>
-              <h3>Cursed Apple</h3>
-            </div>
-            <p class="about">Калькулятор білдів для Deadlock.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window project tone-web" data-name="Cursed Apple" data-x="696" data-y="392" style="--w:320px;left:696px;top:392px" aria-labelledby="cursed-apple-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.528V3a1 1 0 0 1 1-1"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/></svg>
+          <h2 id="cursed-apple-title">Cursed Apple</h2>
+        </div>
+      <a class="cover tone tone-apple" href="https://cursedapple.fun"><span class="sr-only">Сайт Cursed Apple</span><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.528V3a1 1 0 0 1 1-1"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/></svg></a>
+        <div class="body">
+          <p class="about">Калькулятор білдів для Deadlock.</p>
+          <div class="foot">
               <p class="badge">Мій проєкт</p>
               <p class="links"><a href="https://cursedapple.fun">сайт<span class="sr-only"> Cursed Apple</span></a></p>
             </div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="band band-desktop" aria-labelledby="desktop-heading">
-      <h2 id="desktop-heading">Десктоп</h2>
-      <ul class="grid large">
-        <li class="card">
-          <a class="cover" href="https://viviplayer.app"><span class="sr-only">Сайт Vivi</span><img src="images/vivi.png" width="1200" height="630" alt=""></a>
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></svg>
-              <h3>Vivi</h3>
-            </div>
-            <p class="about">Легкий медіаплеєр.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window project tone-desktop" data-name="Vivi" data-x="0" data-y="860" style="--w:340px;left:0px;top:860px" aria-labelledby="vivi-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></svg>
+          <h2 id="vivi-title">Vivi</h2>
+        </div>
+      <a class="cover" href="https://viviplayer.app"><span class="sr-only">Сайт Vivi</span><img src="images/vivi.png" width="1200" height="630" alt=""></a>
+        <div class="body">
+          <p class="about">Легкий медіаплеєр.</p>
+          <div class="foot">
               <p class="badge">Мій проєкт</p>
               <p class="links"><a href="https://viviplayer.app">сайт<span class="sr-only"> Vivi</span></a><a href="https://github.com/Loafer19/vivi">код<span class="sr-only"> Vivi</span></a><a href="https://github.com/Loafer19/vivi-plugins">плагіни<span class="sr-only"> Vivi</span></a></p>
             </div>
-          </div>
-        </li>
-        <li class="card">
-          <a class="cover" href="https://github.com/Loafer19/spatial-browser"><span class="sr-only">Код Spatial Browser</span><img src="images/spatial-browser.png" width="2880" height="1800" alt=""></a>
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-              <h3>Spatial Browser</h3>
-            </div>
-            <p class="about">Браузер, де сторінки — плитки на полотні.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window project tone-desktop" data-name="Spatial Browser" data-x="364" data-y="900" style="--w:340px;left:364px;top:900px" aria-labelledby="spatial-browser-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <h2 id="spatial-browser-title">Spatial Browser</h2>
+        </div>
+      <a class="cover" href="https://github.com/Loafer19/spatial-browser"><span class="sr-only">Код Spatial Browser</span><img src="images/spatial-browser.png" width="2880" height="1800" alt=""></a>
+        <div class="body">
+          <p class="about">Браузер, де сторінки — плитки на полотні.</p>
+          <div class="foot">
               <p class="badge">Мій проєкт</p>
               <p class="links"><a href="https://github.com/Loafer19/spatial-browser">код<span class="sr-only"> Spatial Browser</span></a></p>
             </div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="band band-plugins" aria-labelledby="plugins-heading">
-      <h2 id="plugins-heading">Мої плагіни</h2>
-      <ul class="grid small">
-        <li class="card slim">
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
-              <h3>Yet Another Notification Center</h3>
-            </div>
-            <p class="about">Історія сповіщень у панелі.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window sticker tone-plugins" data-name="Yet Another Notification Center" data-x="0" data-y="1340" style="--w:244px;left:0px;top:1340px" aria-labelledby="yet-another-notification-center-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+          <h2 id="yet-another-notification-center-title">Yet Another Notification Center</h2>
+        </div>
+        <div class="body">
+          <p class="about">Історія сповіщень у панелі.</p>
+          <div class="foot">
               <p class="badge">Мій плагін</p>
               <p class="links"><a href="https://github.com/Loafer19/omarchy-yet-another-notification-center">код<span class="sr-only"> Yet Another Notification Center</span></a><a href="https://plugins.omarchy.org/plugin.html?id=yoyo.notification-center">сторінка<span class="sr-only"> Yet Another Notification Center</span></a></p>
             </div>
-          </div>
-        </li>
-        <li class="card slim">
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 10 3 3"/><path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"/><path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"/></svg>
-              <h3>System Tidy</h3>
-            </div>
-            <p class="about">Прибирання пакунків, кешів і автозапуску.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window sticker tone-plugins" data-name="System Tidy" data-x="260" data-y="1364" style="--w:244px;left:260px;top:1364px" aria-labelledby="system-tidy-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 10 3 3"/><path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"/><path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"/></svg>
+          <h2 id="system-tidy-title">System Tidy</h2>
+        </div>
+        <div class="body">
+          <p class="about">Прибирання пакунків, кешів і автозапуску.</p>
+          <div class="foot">
               <p class="badge">Мій плагін</p>
               <p class="links"><a href="https://github.com/Loafer19/omarchy-system-tidy">код<span class="sr-only"> System Tidy</span></a><a href="https://plugins.omarchy.org/plugin.html?id=yoyo.system-tidy">сторінка<span class="sr-only"> System Tidy</span></a></p>
             </div>
-          </div>
-        </li>
-        <li class="card slim">
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
-              <h3>Throttle</h3>
-            </div>
-            <p class="about">Ліміти швидкості завантаження й відвантаження.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window sticker tone-plugins" data-name="Throttle" data-x="520" data-y="1348" style="--w:244px;left:520px;top:1348px" aria-labelledby="throttle-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+          <h2 id="throttle-title">Throttle</h2>
+        </div>
+        <div class="body">
+          <p class="about">Ліміти швидкості завантаження й відвантаження.</p>
+          <div class="foot">
               <p class="badge">Мій плагін</p>
               <p class="links"><a href="https://github.com/Loafer19/omarchy-throttle">код<span class="sr-only"> Throttle</span></a></p>
             </div>
-          </div>
-        </li>
-        <li class="card slim">
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></svg>
-              <h3>Yoyo UI</h3>
-            </div>
-            <p class="about">Спільні компоненти інтерфейсу для плагінів.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window sticker tone-plugins" data-name="Yoyo UI" data-x="780" data-y="1372" style="--w:244px;left:780px;top:1372px" aria-labelledby="yoyo-ui-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></svg>
+          <h2 id="yoyo-ui-title">Yoyo UI</h2>
+        </div>
+        <div class="body">
+          <p class="about">Спільні компоненти інтерфейсу для плагінів.</p>
+          <div class="foot">
               <p class="badge">Мій плагін</p>
               <p class="links"><a href="https://github.com/Loafer19/omarchy-yoyo-ui">код<span class="sr-only"> Yoyo UI</span></a></p>
             </div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="band band-packages" aria-labelledby="packages-heading">
-      <h2 id="packages-heading">Пакети</h2>
-      <ul class="packs">
-        <li class="pack">
-          <div class="copy">
-            <h3>BrowserExtVueKit</h3>
-            <p class="about">Шаблон розширень на Vue.</p>
-          </div>
+        </div>
+      </article>
+      <article class="window note tone-contrib" data-name="Radio Atlas" data-x="0" data-y="1640" style="--w:340px;left:0px;top:1640px" aria-labelledby="radio-atlas-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <h2 id="radio-atlas-title">Radio Atlas</h2>
+        </div>
+        <div class="body">
+          <p class="about">Живе радіо на глобусі.</p>
           <div class="foot">
-            <p class="badge">Пакет</p>
-            <p class="links"><a href="https://github.com/Loafer19/BrowserExtVueKit">код<span class="sr-only"> BrowserExtVueKit</span></a></p>
-          </div>
-        </li>
-        <li class="pack">
-          <div class="copy">
-            <h3>GatewayApiPackage</h3>
-            <p class="about">SMS через GatewayAPI для Laravel.</p>
-          </div>
-          <div class="foot">
-            <p class="badge">Пакет</p>
-            <p class="links"><a href="https://github.com/Loafer19/GatewayApiPackage">код<span class="sr-only"> GatewayApiPackage</span></a></p>
-          </div>
-        </li>
-        <li class="pack">
-          <div class="copy">
-            <h3>LaravelSortablePackage</h3>
-            <p class="about">Сортування моделей Eloquent.</p>
-          </div>
-          <div class="foot">
-            <p class="badge">Пакет</p>
-            <p class="links"><a href="https://github.com/Loafer19/LaravelSortablePackage">код<span class="sr-only"> LaravelSortablePackage</span></a></p>
-          </div>
-        </li>
-        <li class="pack">
-          <div class="copy">
-            <h3>LaravelBulkPackage</h3>
-            <p class="about">Пакетні вставки для Laravel.</p>
-          </div>
-          <div class="foot">
-            <p class="badge">Пакет</p>
-            <p class="links"><a href="https://github.com/Loafer19/LaravelBulkPackage">код<span class="sr-only"> LaravelBulkPackage</span></a></p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="band band-contrib" aria-labelledby="contrib-heading">
-      <h2 id="contrib-heading">Внесок</h2>
-      <ul class="grid small">
-        <li class="card slim">
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-              <h3>Radio Atlas</h3>
-            </div>
-            <p class="about">Живе радіо на глобусі.</p>
-            <div class="foot">
               <p class="badge badge-contrib">Контриб'ютор</p>
               <p class="links"><a href="https://github.com/Loafer19/omarchy-radio-atlas">код<span class="sr-only"> Radio Atlas</span></a></p>
             </div>
-          </div>
-        </li>
-        <li class="card slim">
-          <div class="body">
-            <div class="name">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></svg>
-              <h3>AI Usage Bar</h3>
-            </div>
-            <p class="about">Клітинки Брайля заповнюються крапка за крапкою.</p>
-            <div class="foot">
+        </div>
+      </article>
+      <article class="window note tone-contrib" data-name="AI Usage Bar" data-x="364" data-y="1676" style="--w:340px;left:364px;top:1676px" aria-labelledby="ai-usage-bar-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></svg>
+          <h2 id="ai-usage-bar-title">AI Usage Bar</h2>
+        </div>
+        <div class="body">
+          <p class="about">Клітинки Брайля заповнюються крапка за крапкою.</p>
+          <div class="foot">
               <p class="badge badge-contrib">Контриб'ютор</p>
               <p class="links"><a href="https://github.com/gladimdim/omarchy-ai-usage-bar/pull/2">код<span class="sr-only"> AI Usage Bar</span></a></p>
             </div>
-          </div>
+        </div>
+      </article>
+      <article class="window drawer tone-packages" data-name="Пакети" data-x="0" data-y="1980" style="--w:760px;left:0px;top:1980px" aria-labelledby="packages-title">
+        <div class="titlebar">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 id="packages-title">Пакети</h2>
+        </div>
+        <details id="packages">
+          <summary>
+            <span class="knob" aria-hidden="true"></span>
+            <span class="when-closed">Відкрити шухляду</span>
+            <span class="when-open">Зачинити шухляду</span>
+          </summary>
+          <ul class="packs">
+          <li class="pack">
+            <div class="copy">
+            <h3>BrowserExtVueKit</h3>
+            <p class="about">Шаблон розширень на Vue.</p>
+            </div>
+            <div class="foot">
+            <p class="badge">Пакет</p>
+            <p class="links"><a href="https://github.com/Loafer19/BrowserExtVueKit">код<span class="sr-only"> BrowserExtVueKit</span></a></p>
+            </div>
+          </li>
+          <li class="pack">
+            <div class="copy">
+            <h3>GatewayApiPackage</h3>
+            <p class="about">SMS через GatewayAPI для Laravel.</p>
+            </div>
+            <div class="foot">
+            <p class="badge">Пакет</p>
+            <p class="links"><a href="https://github.com/Loafer19/GatewayApiPackage">код<span class="sr-only"> GatewayApiPackage</span></a></p>
+            </div>
+          </li>
+          <li class="pack">
+            <div class="copy">
+            <h3>LaravelSortablePackage</h3>
+            <p class="about">Сортування моделей Eloquent.</p>
+            </div>
+            <div class="foot">
+            <p class="badge">Пакет</p>
+            <p class="links"><a href="https://github.com/Loafer19/LaravelSortablePackage">код<span class="sr-only"> LaravelSortablePackage</span></a></p>
+            </div>
+          </li>
+          <li class="pack">
+            <div class="copy">
+            <h3>LaravelBulkPackage</h3>
+            <p class="about">Пакетні вставки для Laravel.</p>
+            </div>
+            <div class="foot">
+            <p class="badge">Пакет</p>
+            <p class="links"><a href="https://github.com/Loafer19/LaravelBulkPackage">код<span class="sr-only"> LaravelBulkPackage</span></a></p>
+            </div>
+          </li>
+          </ul>
+        </details>
+      </article>
+      </div>
+    </div>
+
+    <!-- braille:start -->
+    <footer class="braille-row" id="braille-row" data-month="2026-12" data-counted="2026-12-21" data-total="78" data-counted-repos="15" data-skipped-repos="0" data-timezone="Europe/Kyiv">
+      <div class="braille-lead">
+        <p class="braille-month">Грудень 2026</p>
+        <p class="braille-total">78 публічних комітів</p>
+        <p class="braille-note">Пораховано 21 грудня 2026. Приватні репозиторії не входять у рахунок.</p>
+      </div>
+      <ol class="braille-cells" aria-label="Грудень 2026, публічні коміти по днях">
+        <li class="braille-day" data-day="1" data-commits="5" data-dots="5">
+          <span class="braille-cell">
+            <span class="sr-only">1 грудня, 5 комітів</span>
+            <span class="dots" data-dots="5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">1</span>
         </li>
-      </ul>
-    </section>
+        <li class="braille-day" data-day="2" data-commits="14" data-dots="6">
+          <span class="braille-cell">
+            <span class="sr-only">2 грудня, 14 комітів</span>
+            <span class="dots" data-dots="6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">2</span>
+        </li>
+        <li class="braille-day" data-day="3" data-commits="4" data-dots="4">
+          <span class="braille-cell">
+            <span class="sr-only">3 грудня, 4 коміти</span>
+            <span class="dots" data-dots="4" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">3</span>
+        </li>
+        <li class="braille-day" data-day="4" data-commits="1" data-dots="1">
+          <span class="braille-cell">
+            <span class="sr-only">4 грудня, 1 коміт</span>
+            <span class="dots" data-dots="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">4</span>
+        </li>
+        <li class="braille-day" data-day="5" data-commits="5" data-dots="5">
+          <span class="braille-cell">
+            <span class="sr-only">5 грудня, 5 комітів</span>
+            <span class="dots" data-dots="5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">5</span>
+        </li>
+        <li class="braille-day" data-day="6" data-commits="12" data-dots="6">
+          <span class="braille-cell">
+            <span class="sr-only">6 грудня, 12 комітів</span>
+            <span class="dots" data-dots="6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">6</span>
+        </li>
+        <li class="braille-day" data-day="7" data-commits="0" data-dots="0">
+          <span class="braille-cell">
+            <span class="sr-only">7 грудня, немає комітів</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">7</span>
+        </li>
+        <li class="braille-day" data-day="8" data-commits="0" data-dots="0">
+          <span class="braille-cell">
+            <span class="sr-only">8 грудня, немає комітів</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">8</span>
+        </li>
+        <li class="braille-day" data-day="9" data-commits="2" data-dots="2">
+          <span class="braille-cell">
+            <span class="sr-only">9 грудня, 2 коміти</span>
+            <span class="dots" data-dots="2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">9</span>
+        </li>
+        <li class="braille-day" data-day="10" data-commits="2" data-dots="2">
+          <span class="braille-cell">
+            <span class="sr-only">10 грудня, 2 коміти</span>
+            <span class="dots" data-dots="2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">10</span>
+        </li>
+        <li class="braille-day" data-day="11" data-commits="2" data-dots="2">
+          <span class="braille-cell">
+            <span class="sr-only">11 грудня, 2 коміти</span>
+            <span class="dots" data-dots="2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">11</span>
+        </li>
+        <li class="braille-day" data-day="12" data-commits="9" data-dots="6">
+          <span class="braille-cell">
+            <span class="sr-only">12 грудня, 9 комітів</span>
+            <span class="dots" data-dots="6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">12</span>
+        </li>
+        <li class="braille-day" data-day="13" data-commits="0" data-dots="0">
+          <span class="braille-cell">
+            <span class="sr-only">13 грудня, немає комітів</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">13</span>
+        </li>
+        <li class="braille-day" data-day="14" data-commits="4" data-dots="4">
+          <span class="braille-cell">
+            <span class="sr-only">14 грудня, 4 коміти</span>
+            <span class="dots" data-dots="4" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">14</span>
+        </li>
+        <li class="braille-day" data-day="15" data-commits="0" data-dots="0">
+          <span class="braille-cell">
+            <span class="sr-only">15 грудня, немає комітів</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">15</span>
+        </li>
+        <li class="braille-day" data-day="16" data-commits="6" data-dots="6">
+          <span class="braille-cell">
+            <span class="sr-only">16 грудня, 6 комітів</span>
+            <span class="dots" data-dots="6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">16</span>
+        </li>
+        <li class="braille-day" data-day="17" data-commits="0" data-dots="0">
+          <span class="braille-cell">
+            <span class="sr-only">17 грудня, немає комітів</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">17</span>
+        </li>
+        <li class="braille-day" data-day="18" data-commits="0" data-dots="0">
+          <span class="braille-cell">
+            <span class="sr-only">18 грудня, немає комітів</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">18</span>
+        </li>
+        <li class="braille-day" data-day="19" data-commits="0" data-dots="0">
+          <span class="braille-cell">
+            <span class="sr-only">19 грудня, немає комітів</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">19</span>
+        </li>
+        <li class="braille-day" data-day="20" data-commits="7" data-dots="6">
+          <span class="braille-cell">
+            <span class="sr-only">20 грудня, 7 комітів</span>
+            <span class="dots" data-dots="6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">20</span>
+        </li>
+        <li class="braille-day" data-day="21" data-commits="5" data-dots="5">
+          <span class="braille-cell">
+            <span class="sr-only">21 грудня, 5 комітів</span>
+            <span class="dots" data-dots="5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">21</span>
+        </li>
+        <li class="braille-day is-future" data-day="22" data-commits="0" data-dots="0" data-future="true">
+          <span class="braille-cell">
+            <span class="sr-only">22 грудня, цей день ще попереду</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">22</span>
+        </li>
+        <li class="braille-day is-future" data-day="23" data-commits="0" data-dots="0" data-future="true">
+          <span class="braille-cell">
+            <span class="sr-only">23 грудня, цей день ще попереду</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">23</span>
+        </li>
+        <li class="braille-day is-future" data-day="24" data-commits="0" data-dots="0" data-future="true">
+          <span class="braille-cell">
+            <span class="sr-only">24 грудня, цей день ще попереду</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">24</span>
+        </li>
+        <li class="braille-day is-future" data-day="25" data-commits="0" data-dots="0" data-future="true">
+          <span class="braille-cell">
+            <span class="sr-only">25 грудня, цей день ще попереду</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">25</span>
+        </li>
+        <li class="braille-day is-future" data-day="26" data-commits="0" data-dots="0" data-future="true">
+          <span class="braille-cell">
+            <span class="sr-only">26 грудня, цей день ще попереду</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">26</span>
+        </li>
+        <li class="braille-day is-future" data-day="27" data-commits="0" data-dots="0" data-future="true">
+          <span class="braille-cell">
+            <span class="sr-only">27 грудня, цей день ще попереду</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">27</span>
+        </li>
+        <li class="braille-day is-future" data-day="28" data-commits="0" data-dots="0" data-future="true">
+          <span class="braille-cell">
+            <span class="sr-only">28 грудня, цей день ще попереду</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">28</span>
+        </li>
+        <li class="braille-day is-future" data-day="29" data-commits="0" data-dots="0" data-future="true">
+          <span class="braille-cell">
+            <span class="sr-only">29 грудня, цей день ще попереду</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">29</span>
+        </li>
+        <li class="braille-day is-future" data-day="30" data-commits="0" data-dots="0" data-future="true">
+          <span class="braille-cell">
+            <span class="sr-only">30 грудня, цей день ще попереду</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">30</span>
+        </li>
+        <li class="braille-day is-future" data-day="31" data-commits="0" data-dots="0" data-future="true">
+          <span class="braille-cell">
+            <span class="sr-only">31 грудня, цей день ще попереду</span>
+            <span class="dots" data-dots="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="day-num" aria-hidden="true">31</span>
+        </li>
+      </ol>
+    </footer>
+    <!-- braille:end -->
   </main>
+  <script>
+    (function () {
+      var board = document.querySelector(".board");
+      var canvas = document.querySelector(".canvas");
+      var reset = document.getElementById("reset-windows");
+      if (!board || !canvas) return;
+      var windows = Array.prototype.slice.call(canvas.querySelectorAll(".window"));
+      var z = 2;
+      var dragging = false;
+
+      function stacked() {
+        return canvas.clientWidth < 1040;
+      }
+
+      function placeHome() {
+        windows.forEach(function (win) {
+          win.style.left = win.dataset.x + "px";
+          win.style.top = win.dataset.y + "px";
+        });
+      }
+
+      function fit() {
+        if (stacked()) {
+          canvas.style.height = "";
+          return;
+        }
+        var bottom = 0;
+        windows.forEach(function (win) {
+          var edge = win.offsetTop + win.offsetHeight;
+          if (edge > bottom) bottom = edge;
+        });
+        canvas.style.height = (bottom + 8) + "px";
+      }
+
+      placeHome();
+      fit();
+      window.addEventListener("resize", fit);
+      window.addEventListener("load", fit);
+      canvas.querySelectorAll("img").forEach(function (img) {
+        if (!img.complete) img.addEventListener("load", fit);
+      });
+      canvas.querySelectorAll("details").forEach(function (item) {
+        item.addEventListener("toggle", fit);
+      });
+      if (window.ResizeObserver) {
+        var observer = new ResizeObserver(function () { fit(); });
+        windows.forEach(function (win) { observer.observe(win); });
+      }
+
+      windows.forEach(function (win) {
+        var bar = win.querySelector(".titlebar");
+        if (!bar) return;
+        bar.addEventListener("pointerdown", function (event) {
+          if (stacked() || dragging) return;
+          if (event.button !== undefined && event.button !== 0) return;
+          if (event.target.closest("a, button, summary, input, textarea")) return;
+          event.preventDefault();
+          dragging = true;
+          var startX = event.clientX;
+          var startY = event.clientY;
+          var originLeft = win.offsetLeft;
+          var originTop = win.offsetTop;
+          z += 1;
+          win.style.zIndex = String(z);
+          win.classList.add("is-dragging");
+          bar.setPointerCapture(event.pointerId);
+
+          function move(ev) {
+            var maxLeft = Math.max(0, canvas.clientWidth - win.offsetWidth);
+            var left = originLeft + (ev.clientX - startX);
+            var top = originTop + (ev.clientY - startY);
+            if (left < 0) left = 0;
+            if (left > maxLeft) left = maxLeft;
+            if (top < 0) top = 0;
+            win.style.left = left + "px";
+            win.style.top = top + "px";
+            fit();
+          }
+
+          function end(ev) {
+            dragging = false;
+            win.classList.remove("is-dragging");
+            bar.removeEventListener("pointermove", move);
+            bar.removeEventListener("pointerup", end);
+            bar.removeEventListener("pointercancel", end);
+            if (bar.hasPointerCapture(ev.pointerId)) bar.releasePointerCapture(ev.pointerId);
+          }
+
+          bar.addEventListener("pointermove", move);
+          bar.addEventListener("pointerup", end);
+          bar.addEventListener("pointercancel", end);
+        });
+      });
+
+      if (reset) {
+        reset.addEventListener("click", function () {
+          placeHome();
+          windows.forEach(function (win) { win.style.zIndex = ""; });
+          fit();
+        });
+      }
+    })();
+
+  </script>
 </body>
 </html>
